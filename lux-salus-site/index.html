@@ -16,6 +16,52 @@
     rel="stylesheet">
   <link rel="preload" as="image" href="assets/Banner%20Spa.png" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <!-- Powered by Rizzo — CSS (colar 1x por site) -->
+  <style>
+    .powered-by-rizzo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 150ms ease;
+      white-space: nowrap;
+      /* Blindagem: nada do selo é selecionável (sem marcador azul) */
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .powered-by-rizzo:hover { opacity: 1; }
+    .powered-by-rizzo .powered-by-logo {
+      display: block;
+      width: 83px;
+      height: 18px;
+      flex: none;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      /* Blindagem: a logo não é arrastável nem selecionável, e o
+         clique passa direto para o <a> (selo continua clicável) */
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+    /* Rodapé escuro: texto claro, logo branca */
+    .powered-by-rizzo--escuro { color: rgba(255, 255, 255, 0.65); }
+    .powered-by-rizzo--escuro .powered-by-logo {
+      background-image: url("https://ntnrizzo.github.io/assets/logo-rizzo-extendida-branca.png");
+    }
+    /* Rodapé claro: texto escuro, logo azul */
+    .powered-by-rizzo--claro { color: #5f7062; }
+    .powered-by-rizzo--claro .powered-by-logo {
+      background-image: url("https://ntnrizzo.github.io/assets/logo-rizzo-extendida-azul.png");
+    }
+  </style>
 </head>
 
 <body>
@@ -562,6 +608,15 @@
       <span>© <span id="year"></span> Lux Salus. Todos os direitos reservados.<br>CNPJ: 68.673.054/0001-51</span>
       <span>Feito com cuidado, para cuidar de você.</span>
       <a href="#topo">Voltar ao topo ↑</a>
+      <!-- Powered by Rizzo — variante B (rodapé claro, logo azul) -->
+      <a class="powered-by-rizzo powered-by-rizzo--claro"
+         href="https://ntnrizzo.github.io"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Site feito por Natan Rizzo — ver portfólio"
+         draggable="false" oncontextmenu="return false" ondragstart="return false">
+        <span>powered by</span>
+        <span class="powered-by-logo" role="img" aria-label="Rizzo."></span>
+      </a>
     </div>
   </footer>
 
